@@ -3,7 +3,7 @@
   "outputDirectory": "dist",
   "functions": {
     "api/index.js": {
-      "includeFiles": "{backend/src/simulation/**,node_modules/pdfkit/js/data/**}",
+      "includeFiles": "{backend/package.json,backend/src/simulation/**,node_modules/pdfkit/js/data/**,node_modules/pptxgenjs/dist/**}",
       "maxDuration": 30
     }
   },

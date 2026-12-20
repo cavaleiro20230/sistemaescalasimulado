@@ -8,8 +8,6 @@ const {
   addDaysIso,
   createInitialState,
 } = require('./simulationData');
-const { generatePresentationBuffer } = require('./presentationGenerator');
-const { generatePdfPresentationBuffer } = require('./pdfPresentationGenerator');
 
 const upload = multer({ storage: multer.memoryStorage() });
 const SIM_JWT_SECRET = process.env.JWT_SECRET || 'empresa-modelo-simulation-secret';
@@ -195,6 +193,7 @@ const createSimulationRouter = () => {
   // --- PowerPoint Presentation Download ---
   router.get('/presentation/download', async (req, res) => {
     try {
+      const { generatePresentationBuffer } = require('./presentationGenerator');
       const buffer = await generatePresentationBuffer(state);
       res.setHeader(
         'Content-Type',
@@ -219,6 +218,7 @@ const createSimulationRouter = () => {
   // --- PDF Presentation Download ---
   router.get('/presentation/download-pdf', async (req, res) => {
     try {
+      const { generatePdfPresentationBuffer } = require('./pdfPresentationGenerator');
       const buffer = await generatePdfPresentationBuffer(state);
       res.setHeader('Content-Type', 'application/pdf');
       res.setHeader(

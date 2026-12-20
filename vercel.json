@@ -2,7 +2,7 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "functions": {
-    "api/index.cjs": {
+    "api/index.js": {
       "includeFiles": "{backend/src/simulation/**,node_modules/pdfkit/js/data/**}",
       "maxDuration": 30
     }
@@ -10,7 +10,7 @@
   "rewrites": [
     {
       "source": "/api/(.*)",
-      "destination": "/api/index.cjs"
+      "destination": "/api/index.js"
     },
     {
       "source": "/((?!api/).*)",

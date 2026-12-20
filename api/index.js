@@ -1,5 +1,8 @@
-const express = require('express');
-const cors = require('cors');
+import express from 'express';
+import cors from 'cors';
+import { createRequire } from 'module';
+
+const require = createRequire(import.meta.url);
 const { createSimulationRouter } = require('../backend/src/simulation/simulationRouter.js');
 
 const app = express();
@@ -25,4 +28,4 @@ app.use('/api', (_req, res) => {
   res.status(404).json({ message: 'Rota da API de simulação não encontrada.' });
 });
 
-module.exports = app;
+export default app;

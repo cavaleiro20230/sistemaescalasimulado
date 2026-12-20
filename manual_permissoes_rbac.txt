@@ -1,0 +1,129 @@
+MANUAL DE PERMISSÕES DO SISTEMA (RBAC)
+======================================
+
+Este documento descreve detalhadamente cada permissão disponível no sistema de Agendamento de Escalas. O sistema utiliza um modelo de Controle de Acesso Baseado em Funções (RBAC - Role-Based Access Control) granular. Isso significa que não existem "cargos" fixos no código (como "Gerente" ou "Diretor"), mas sim conjuntos de permissões que podem ser combinados livremente para criar o perfil de acesso ideal para cada usuário.
+
+CATEGORIA: ESCALA (SCHEDULE)
+----------------------------
+As permissões desta categoria controlam a visualização, edição e publicação da tabela de agendamentos.
+
+1. schedule:read:own
+   - Nome na Interface: Ver Escala (Próprio Setor)
+   - Descrição: Permite ao usuário visualizar a tabela de escala e os agendamentos apenas dos colaboradores que pertencem ao mesmo departamento que ele.
+   - Uso Típico: Colaboradores padrão, Gerentes de área.
+
+2. schedule:read:all
+   - Nome na Interface: Ver Escala (Todos os Setores)
+   - Descrição: Permite visualizar as escalas de todos os departamentos cadastrados no sistema, independentemente do setor do usuário logado.
+   - Uso Típico: Administradores, RH, Recepcionistas.
+
+3. schedule:read:all-viewonly
+   - Nome na Interface: Ver Escala (Todos os Setores - Apenas Leitura)
+   - Descrição: Similar ao 'read:all', mas é usada explicitamente para perfis de auditoria ou diretoria que precisam ver tudo, mas não devem ter botões de edição habilitados, mesmo que o sistema tentasse conceder.
+   - Uso Típico: Auditores, Diretoria.
+
+4. schedule:edit:own
+   - Nome na Interface: Editar Escala (Próprio Setor)
+   - Descrição: Habilita a edição (alterar status, comentários) e gerenciamento (adicionar/remover colaboradores) apenas dentro do departamento do usuário.
+   - Uso Típico: Gerentes, Coordenadores.
+
+5. schedule:edit:all
+   - Nome na Interface: Editar Escala (Todos os Setores)
+   - Descrição: Permite editar a escala, nomes e status de qualquer colaborador em qualquer departamento do sistema.
+   - Uso Típico: Administradores do Sistema, Super Admin.
+
+6. schedule:publish
+   - Nome na Interface: Publicar Escala
+   - Descrição: Habilita o botão "Publicar Escala". Esta ação é definitiva: ela salva uma versão imutável no histórico e dispara o e-mail oficial para o RH.
+   - Uso Típico: Gerentes, Administradores.
+
+7. schedule:request-approval
+   - Nome na Interface: Solicitar Aprovação
+   - Descrição: Habilita o botão "Solicitar Aprovação". Permite enviar um e-mail de rascunho para um gestor superior revisar a escala antes da publicação oficial.
+   - Uso Típico: Coordenadores, Supervisores (que preparam a escala mas não têm autoridade final).
+
+8. schedule:proof:delete
+   - Nome na Interface: Excluir Comprovantes de PDF
+   - Descrição: Permite remover os arquivos de comprovante de salvamento (logs de PDF) da lista da sessão atual na parte inferior da tela.
+   - Uso Típico: Administradores (para limpeza).
+
+9. schedule:generate:ai
+   - Nome na Interface: Usar Agente de IA para Gerar Escala
+   - Descrição: Libera o acesso ao botão "Gerar com IA", permitindo que o usuário use comandos de texto para preencher a escala automaticamente.
+   - Uso Típico: Gerentes, Administradores.
+
+CATEGORIA: USUÁRIOS (USERS)
+---------------------------
+Controle sobre o acesso de outras pessoas ao sistema.
+
+10. users:manage
+    - Nome na Interface: Gerenciar Usuários e Permissões
+    - Descrição: Concede acesso total à aba "Usuários" nas configurações. Permite criar, editar, remover usuários locais, ativar usuários do LDAP, resetar senhas e atribuir/revogar permissões.
+    - Uso Típico: Administradores, Super Admin.
+
+CATEGORIA: CONFIGURAÇÕES (SETTINGS)
+-----------------------------------
+Controle sobre parâmetros globais e estruturais do sistema.
+
+11. settings:read
+    - Nome na Interface: Acessar Configurações
+    - Descrição: Permissão base. Faz o ícone de engrenagem aparecer no cabeçalho. Sem ela, o usuário não acessa nenhuma configuração.
+    - Uso Típico: Administradores, Gerentes (se precisarem acessar abas específicas).
+
+12. settings:manage:departments
+    - Nome na Interface: Gerenciar Setores
+    - Descrição: Permite criar, renomear e excluir os departamentos (setores) disponíveis no sistema.
+    - Uso Típico: Administradores.
+
+13. settings:manage:statuses
+    - Nome na Interface: Gerenciar Status da Escala
+    - Descrição: Permite criar e personalizar os tipos de agendamento (ex: FEMAR, HOME, FOLGA, CURSO) e suas cores.
+    - Uso Típico: Administradores.
+
+14. settings:manage:hr
+    - Nome na Interface: Gerenciar E-mail do RH
+    - Descrição: Permite alterar o endereço de e-mail padrão ("Destinatário") que recebe as notificações de publicação de escala.
+    - Uso Típico: Super Admin, Gerente de RH.
+
+15. settings:manage:smtp
+    - Nome na Interface: Gerenciar Servidor de E-mail (SMTP)
+    - Descrição: Acesso crítico às credenciais (host, porta, usuário, senha) do servidor de envio de e-mail.
+    - Uso Típico: Super Admin (TI).
+
+16. settings:manage:ldap
+    - Nome na Interface: Gerenciar Sincronização AD/LDAP
+    - Descrição: Permite configurar os parâmetros técnicos de conexão com o Active Directory (Host, Bind DN, Base DN, Filtros).
+    - Uso Típico: Super Admin (TI).
+
+17. settings:sync:ldap
+    - Nome na Interface: Executar Sincronização AD/LDAP
+    - Descrição: Permite clicar no botão para forçar uma sincronização manual de usuários com o diretório. Não permite ver as credenciais, apenas executar a ação.
+    - Uso Típico: Administradores de TI.
+
+CATEGORIA: SISTEMA E AUDITORIA
+------------------------------
+Segurança, manutenção de dados e logs.
+
+18. audit:read:system
+    - Nome na Interface: Ver Histórico de Auditoria (TI/Sistema)
+    - Descrição: Permite acessar o modal de logs, que registra quem fez o quê e quando (logins, alterações de dados, exclusões). Também habilita o resumo de logs com IA.
+    - Uso Típico: Auditores, Super Admin.
+
+19. system:backup
+    - Nome na Interface: Gerenciar Backups do Sistema
+    - Descrição: Permite gerar backups manuais (download .zip) e visualizar/baixar/excluir backups automáticos armazenados no servidor.
+    - Uso Típico: Super Admin.
+
+20. system:restore
+    - Nome na Interface: Restaurar Backups do Sistema
+    - Descrição: Permissão crítica e perigosa. Permite fazer upload de um arquivo .zip para sobrescrever todo o banco de dados atual.
+    - Uso Típico: Super Admin (Apenas para recuperação de desastres).
+
+CATEGORIA: RELATÓRIOS
+---------------------
+Visualização de dados consolidados para tomada de decisão.
+
+21. reports:read
+    - Nome na Interface: Visualizar Relatórios Gerenciais
+    - Descrição: Permite acessar o modal de relatórios avançados, visualizando métricas de adesão, cargas de trabalho por setor/usuário e relatórios de exceções.
+    - Uso Típico: Gerentes, RH, Diretoria.

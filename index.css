@@ -1,0 +1,290 @@
+/* Base Styles & Typography */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: #f8fafc;
+    color: #1e293b;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+html.dark body {
+    background-color: #0b1120;
+    color: #f1f5f9;
+}
+
+/* Custom Sleek Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+    background: #334155;
+}
+
+html.dark ::-webkit-scrollbar-thumb:hover {
+    background: #475569;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #e2e8f0;
+    border-radius: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #cbd5e1;
+}
+
+html.dark .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #1e293b;
+}
+
+html.dark .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #334155;
+}
+
+/* React Day Picker v9 Modern Styling */
+.rdp-calendar-popover .rdp-root {
+    --rdp-accent-color: #003366;
+    --rdp-accent-background-color: #f0f7ff;
+    --rdp-day-width: 38px;
+    --rdp-day-height: 38px;
+    --rdp-day_button-width: 34px;
+    --rdp-day_button-height: 34px;
+    --rdp-day_button-border-radius: 10px;
+    --rdp-day_button-border: 2px solid transparent;
+    --rdp-selected-border: 2px solid #003366;
+    --rdp-today-color: #0284c7;
+    --rdp-nav-height: 2.25rem;
+    --rdp-nav_button-width: 2rem;
+    --rdp-nav_button-height: 2rem;
+    margin: 0;
+    font-family: inherit;
+    width: 100%;
+}
+
+html.dark .rdp-calendar-popover .rdp-root {
+    --rdp-accent-color: #38bdf8;
+    --rdp-accent-background-color: #1e293b;
+    --rdp-selected-border: 2px solid #0284c7;
+    --rdp-today-color: #38bdf8;
+}
+
+.rdp-calendar-popover .rdp-months {
+    display: flex;
+    justify-content: center;
+    max-width: 100%;
+    width: 100%;
+}
+
+.rdp-calendar-popover .rdp-month {
+    width: 100%;
+}
+
+.rdp-calendar-popover .rdp-month_caption {
+    display: flex;
+    align-items: center;
+    padding-inline-end: 4.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.rdp-calendar-popover .rdp-caption_label {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #0f172a;
+    text-transform: capitalize;
+}
+
+html.dark .rdp-calendar-popover .rdp-caption_label {
+    color: #f1f5f9;
+}
+
+.rdp-calendar-popover .rdp-month_grid {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 2px;
+}
+
+.rdp-calendar-popover .rdp-weekday {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #64748b;
+    padding: 0.35rem 0 0.5rem;
+    letter-spacing: 0.04em;
+    text-align: center;
+}
+
+html.dark .rdp-calendar-popover .rdp-weekday {
+    color: #94a3b8;
+}
+
+.rdp-calendar-popover .rdp-day {
+    padding: 1px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.rdp-calendar-popover .rdp-day_button {
+    margin: 0 auto;
+    border-radius: var(--rdp-day_button-border-radius);
+    font-size: 0.84rem;
+    font-weight: 500;
+    transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+    color: #334155;
+}
+
+html.dark .rdp-calendar-popover .rdp-day_button {
+    color: #cbd5e1;
+}
+
+.rdp-calendar-popover .rdp-day_button:hover:not(:disabled) {
+    background-color: #f1f5f9;
+    color: #0f172a;
+}
+
+html.dark .rdp-calendar-popover .rdp-day_button:hover:not(:disabled) {
+    background-color: #1e293b;
+    color: #f8fafc;
+}
+
+.rdp-calendar-popover .rdp-today:not(.rdp-selected) .rdp-day_button {
+    color: #0284c7;
+    font-weight: 700;
+    border-color: #7dd3fc;
+}
+
+html.dark .rdp-calendar-popover .rdp-today:not(.rdp-selected) .rdp-day_button {
+    color: #38bdf8;
+    border-color: #0369a1;
+}
+
+.rdp-calendar-popover .rdp-holiday-day:not(.rdp-selected) .rdp-day_button {
+    background-color: #f3e8ff;
+    color: #6b21a8;
+    font-weight: 700;
+    border-color: #d8b4fe;
+}
+
+html.dark .rdp-calendar-popover .rdp-holiday-day:not(.rdp-selected) .rdp-day_button {
+    background-color: rgba(88, 28, 135, 0.45);
+    color: #e9d5ff;
+    border-color: #7e22ce;
+}
+
+.rdp-calendar-popover .rdp-selected .rdp-day_button {
+    background-color: #003366 !important;
+    color: #ffffff !important;
+    font-weight: 700;
+    border-color: #003366 !important;
+    box-shadow: 0 4px 10px rgba(0, 51, 102, 0.25);
+}
+
+html.dark .rdp-calendar-popover .rdp-selected .rdp-day_button {
+    background-color: #0284c7 !important;
+    color: #ffffff !important;
+    border-color: #0284c7 !important;
+    box-shadow: 0 4px 10px rgba(2, 132, 199, 0.4);
+}
+
+.rdp-calendar-popover .rdp-nav {
+    gap: 4px;
+}
+
+.rdp-calendar-popover .rdp-button_previous,
+.rdp-calendar-popover .rdp-button_next {
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    background: #ffffff;
+    color: #475569;
+    transition: all 0.15s ease;
+}
+
+html.dark .rdp-calendar-popover .rdp-button_previous,
+html.dark .rdp-calendar-popover .rdp-button_next {
+    background: #1e293b;
+    border-color: #334155;
+    color: #cbd5e1;
+}
+
+.rdp-calendar-popover .rdp-button_previous:hover:not(:disabled),
+.rdp-calendar-popover .rdp-button_next:hover:not(:disabled) {
+    background-color: #f8fafc;
+    border-color: #cbd5e1;
+    color: #0f172a;
+}
+
+html.dark .rdp-calendar-popover .rdp-button_previous:hover:not(:disabled),
+html.dark .rdp-calendar-popover .rdp-button_next:hover:not(:disabled) {
+    background-color: #334155;
+    border-color: #475569;
+    color: #ffffff;
+}
+
+.rdp-calendar-popover .rdp-chevron {
+    width: 16px;
+    height: 16px;
+    fill: currentColor;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(100%); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+    from { opacity: 0; transform: scale(0.96); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-slide-up {
+    animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-scale-in {
+    animation: scaleIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Subtle glassmorphism */
+.glass-panel {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+html.dark .glass-panel {
+    background: rgba(15, 23, 42, 0.92);
+}
+
+

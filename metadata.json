@@ -1,0 +1,8 @@
+{
+  "name": "  ESCALAHOMEOF26122026-simulacao",
+  "description": "A web application to manage and schedule weekly work arrangements for collaborators, such as home office, on-site work, and leaves. It allows managers to add/remove collaborators, assign statuses for each day, save the schedule, and generate a PDF report.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
